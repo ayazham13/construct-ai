@@ -216,44 +216,44 @@
         </button>
         <button class="nav-item" data-view="dashboard" onclick="navigate('dashboard')">
           <i data-lucide="layout-dashboard" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.dashboard">Dashboard</span>
+          <span data-i18n="nav.dashboard">Панель управления</span>
         </button>
         <button class="nav-item" data-view="assistant" onclick="navigate('assistant')">
           <i data-lucide="bot" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.assistant">AI Assistant</span>
+          <span data-i18n="nav.assistant">AI-Ассистент</span>
         </button>
         <button class="nav-item" data-view="analysis" onclick="navigate('analysis')">
           <i data-lucide="scan-line" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.analysis">Drawing Analysis</span>
+          <span data-i18n="nav.analysis">Анализ чертежей</span>
         </button>
         <button class="nav-item" data-view="norms" onclick="navigate('norms')">
           <i data-lucide="book-open-check" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.norms">Construction Norms</span>
+          <span data-i18n="nav.norms">Нормативы РК</span>
         </button>
         <button class="nav-item" data-view="parser" onclick="navigate('parser')">
           <i data-lucide="globe" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.parser">Data Parser</span>
+          <span data-i18n="nav.parser">Парсер данных</span>
         </button>
         <button class="nav-item" data-view="check" onclick="navigate('check')">
           <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.check">Project Check</span>
+          <span data-i18n="nav.check">Проверка проекта</span>
         </button>
         <button class="nav-item" data-view="calculator" onclick="navigate('calculator')">
           <i data-lucide="calculator" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.calculator">Engineering Calculator</span>
+          <span data-i18n="nav.calculator">Калькулятор</span>
         </button>
         <button class="nav-item" data-view="documents" onclick="navigate('documents')">
           <i data-lucide="file-text" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.documents">Document Generator</span>
+          <span data-i18n="nav.documents">Документы</span>
         </button>
         <button class="nav-item" data-view="projects" onclick="navigate('projects')">
           <i data-lucide="folder-kanban" class="w-4 h-4 shrink-0"></i>
-          <span data-i18n="nav.projects">My Projects</span>
+          <span data-i18n="nav.projects">Мои проекты</span>
         </button>
         <div class="pt-3 mt-3 border-t" style="border-color: var(--border-color);">
           <button class="nav-item" data-view="settings" onclick="navigate('settings')">
             <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
-            <span data-i18n="nav.settings">Settings</span>
+            <span data-i18n="nav.settings">Настройки</span>
           </button>
         </div>
       </nav>
@@ -580,9 +580,9 @@
             <div class="lg:col-span-3 surface rounded-2xl p-4 flex flex-col max-h-60 lg:max-h-full">
               <button onclick="createNewChat()" class="btn-primary w-full mb-3">
                 <i data-lucide="plus" class="w-4 h-4"></i>
-                <span>Новый диалог</span>
+                <span data-i18n="chat.new">Новый диалог</span>
               </button>
-              <div class="text-[11px] font-semibold uppercase tracking-wider mb-2 px-1" style="color: var(--text-muted);">История диалогов</div>
+              <div class="text-[11px] font-semibold uppercase tracking-wider mb-2 px-1" style="color: var(--text-muted);" data-i18n="chat.history">История диалогов</div>
               <div id="chatHistoryList" class="flex-1 overflow-y-auto scrollbar-thin space-y-1.5"></div>
             </div>
 
@@ -595,10 +595,10 @@
                   </div>
                   <div>
                     <div class="text-sm font-bold">CONSTRUCT AI Assistant</div>
-                    <div id="chatModeLabel" class="text-[11px]" style="color: var(--teal);">Серверный RAG + Gemini (подключение к Backend)</div>
+                    <div id="chatModeLabel" class="text-[11px]" style="color: var(--teal);" data-i18n="chat.mode">Серверный RAG + Gemini (подключение к Backend)</div>
                   </div>
                 </div>
-                <button onclick="navigate('settings')" class="btn-secondary !py-1.5 !px-3 !text-xs">Настройки</button>
+                <button onclick="navigate('settings')" class="btn-secondary !py-1.5 !px-3 !text-xs" data-i18n="nav.settings">Настройки</button>
               </div>
 
               <!-- Messages -->
@@ -606,10 +606,10 @@
 
               <!-- Prompt Suggestions -->
               <div class="px-5 pb-2 flex gap-2 overflow-x-auto scrollbar-thin">
-                <button onclick="usePrompt('Какие нормативы РК применяются при проектировании жилых домов в Алматы?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Нормативы жилых домов в Алматы</button>
-                <button onclick="usePrompt('Составь структуру пояснительной записки к проекту бизнес-центра по СН РК 1.02-03-2022')" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Структура ПЗ (СН РК 1.02-03)</button>
-                <button onclick="usePrompt('Какие основные требования доступности для МГН по СН РК 3.06-01-2011?')" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Требования МГН</button>
-                <button onclick="usePrompt('Предложи концепцию энергоэффективного фасада для климата Астаны')" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Концепция фасада (Астана)</button>
+                <button onclick="usePrompt('Какие нормативы РК применяются при проектировании жилых домов в Алматы?')" data-i18n="chat.q1" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Нормативы жилых домов в Алматы</button>
+                <button onclick="usePrompt('Составь структуру пояснительной записки к проекту бизнес-центра по СН РК 1.02-03-2022')" data-i18n="chat.q2" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Структура ПЗ (СН РК 1.02-03)</button>
+                <button onclick="usePrompt('Какие основные требования доступности для МГН по СН РК 3.06-01-2011?')" data-i18n="chat.q3" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Требования МГН</button>
+                <button onclick="usePrompt('Предложи концепцию энергоэффективного фасада для климата Астаны')" data-i18n="chat.q4" class="shrink-0 text-xs px-3 py-1.5 rounded-full surface-elevated hover:border-blue-500/60 transition">Концепция фасада (Астана)</button>
               </div>
 
               <!-- Input Bar -->
@@ -624,7 +624,7 @@
                     <i data-lucide="paperclip" class="w-5 h-5" style="color: var(--text-secondary);"></i>
                     <input type="file" id="chatFileInput" class="hidden" accept=".pdf,.png,.jpg,.jpeg,.txt,.doc,.docx" onchange="handleChatFileAttach(event)" />
                   </label>
-                  <textarea id="chatInput" rows="1" placeholder="Задайте вопрос по архитектуре, нормативам РК или инженерным расчётам..." class="input-field resize-none max-h-32" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); handleChatSubmit(event);}"></textarea>
+                  <textarea id="chatInput" rows="1" data-i18n-placeholder="chat.placeholder" placeholder="Задайте вопрос по архитектуре, нормативам РК или инженерным расчётам..." class="input-field resize-none max-h-32" onkeydown="if(event.key==='Enter' && !event.shiftKey){event.preventDefault(); handleChatSubmit(event);}"></textarea>
                   <button type="submit" id="chatSendBtn" class="btn-primary !p-2.5 shrink-0" title="Отправить">
                     <i data-lucide="send" class="w-5 h-5"></i>
                   </button>
@@ -638,12 +638,12 @@
         <section id="view-analysis" class="view-section space-y-6">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <h2 class="text-2xl font-bold">Drawing & PDF Analysis</h2>
-              <p class="text-sm" style="color: var(--text-secondary);">Загрузка чертежей (PDF, JPG, PNG) и предварительный разбор планировочных решений</p>
+              <h2 class="text-2xl font-bold" data-i18n="analysis.title">Анализ чертежей и PDF</h2>
+              <p class="text-sm" style="color: var(--text-secondary);" data-i18n="analysis.subtitle">Загрузка чертежей (PDF, JPG, PNG) и предварительный разбор планировочных решений</p>
             </div>
             <div id="analysisModeBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold" style="background: rgba(52,120,246,0.12); color: #60a5fa; border: 1px solid rgba(52,120,246,0.3);">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span>Пример планировки · загрузите чертёж для AI-анализа</span>
+              <span data-i18n="analysis.badge">Пример планировки · загрузите чертёж для AI-анализа</span>
             </div>
           </div>
 
@@ -655,27 +655,27 @@
                 <div class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center mb-3" style="background: var(--accent-soft); color: var(--accent);">
                   <i data-lucide="upload-cloud" class="w-6 h-6"></i>
                 </div>
-                <div class="font-semibold text-sm">Перетащите чертёж сюда или нажмите для выбора</div>
-                <div class="text-xs mt-1" style="color: var(--text-secondary);">Поддерживаются форматы: PDF, JPG, PNG (до 20 МБ)</div>
+                <div class="font-semibold text-sm" data-i18n="analysis.dropTitle">Перетащите чертёж сюда или нажмите для выбора</div>
+                <div class="text-xs mt-1" style="color: var(--text-secondary);" data-i18n="analysis.dropSub">Поддерживаются форматы: PDF, JPG, PNG (до 20 МБ)</div>
               </div>
 
               <div class="surface rounded-2xl overflow-hidden">
                 <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color: var(--border-color);">
                   <div class="text-xs font-semibold flex items-center gap-2 min-w-0">
                     <i data-lucide="file-image" class="w-4 h-4 shrink-0" style="color: var(--teal);"></i>
-                    <span id="analysisFileName" class="truncate">Пример планировки: Жилой дом (1:100, Level 01)</span>
+                    <span id="analysisFileName" class="truncate" data-i18n="analysis.sampleFile">Пример планировки: Жилой дом (1:100, Level 01)</span>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <label class="flex items-center gap-1.5 text-xs cursor-pointer">
                       <input type="checkbox" id="toggleMarkers" checked onchange="renderAnalysisOverlay()" class="accent-blue-500" />
-                      <span>Маркеры</span>
+                      <span data-i18n="analysis.markers">Маркеры</span>
                     </label>
                     <button onclick="runRealDrawingAnalysis()" class="btn-primary !py-1.5 !px-3 !text-xs">
                       <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                      <span>Анализировать (Gemini)</span>
+                      <span data-i18n="analysis.btnAnalyze">Анализировать (Gemini)</span>
                     </button>
                     <button onclick="runDemoDrawingAnalysis()" class="btn-secondary !py-1.5 !px-2.5 !text-xs">
-                      <span>Пример</span>
+                      <span data-i18n="analysis.btnSample">Пример</span>
                     </button>
                   </div>
                 </div>
@@ -684,7 +684,7 @@
                   <div id="analysisPdfPlaceholder" class="hidden py-20 text-center px-6">
                     <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-3" style="color: var(--accent);"></i>
                     <div id="analysisPdfName" class="font-semibold text-sm"></div>
-                    <p class="text-xs mt-1" style="color: var(--text-secondary);">PDF-документ загружен и готов к отправке на Gemini Vision API. Нажмите «Анализировать (Gemini)».</p>
+                    <p class="text-xs mt-1" style="color: var(--text-secondary);" data-i18n="analysis.pdfHint">PDF-документ загружен и готов к отправке на Gemini Vision API. Нажмите «Анализировать (Gemini)».</p>
                   </div>
                   <div id="analysisOverlay" class="absolute inset-0 pointer-events-none"></div>
                 </div>
@@ -695,8 +695,8 @@
             <div class="lg:col-span-5 space-y-4">
               <div id="analysisLoading" class="hidden surface rounded-2xl p-8 text-center">
                 <i data-lucide="loader-2" class="w-8 h-8 animate-spin mx-auto mb-3" style="color: var(--accent);"></i>
-                <div class="font-semibold text-sm">Выполняется предварительный разбор…</div>
-                <div class="text-xs mt-1" style="color: var(--text-secondary);">Определение осей, помещений и габаритов</div>
+                <div class="font-semibold text-sm" data-i18n="analysis.loadingTitle">Выполняется предварительный разбор…</div>
+                <div class="text-xs mt-1" style="color: var(--text-secondary);" data-i18n="analysis.loadingSub">Определение осей, помещений и габаритов</div>
               </div>
 
               <div id="analysisResults" class="space-y-4">
@@ -704,9 +704,9 @@
                   <div class="flex items-center justify-between mb-3">
                     <h3 class="font-bold text-sm flex items-center gap-2">
                       <i data-lucide="layout-grid" class="w-4 h-4" style="color: var(--accent);"></i>
-                      <span>Распознанные помещения (пример)</span>
+                      <span data-i18n="analysis.roomsTitle">Распознанные помещения (пример)</span>
                     </h3>
-                    <span class="text-[11px] px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">6 зон</span>
+                    <span class="text-[11px] px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);" data-i18n="analysis.zones">6 зон</span>
                   </div>
                   <div class="grid grid-cols-2 gap-2 text-xs" id="detectedRoomsList"></div>
                 </div>
@@ -714,7 +714,7 @@
                 <div class="surface rounded-2xl p-5">
                   <h3 class="font-bold text-sm flex items-center gap-2 mb-3">
                     <i data-lucide="ruler" class="w-4 h-4" style="color: var(--teal);"></i>
-                    <span>Извлечённые габариты и оси (пример)</span>
+                    <span data-i18n="analysis.dimsTitle">Извлечённые габариты и оси (пример)</span>
                   </h3>
                   <div class="space-y-2 text-xs" id="extractedDimsList"></div>
                 </div>
@@ -722,7 +722,7 @@
                 <div class="surface rounded-2xl p-5">
                   <h3 class="font-bold text-sm flex items-center gap-2 mb-3">
                     <i data-lucide="check-circle-2" class="w-4 h-4" style="color: #10b981;"></i>
-                    <span>Замечания и рекомендации</span>
+                    <span data-i18n="analysis.recsTitle">Замечания и рекомендации</span>
                   </h3>
                   <ul class="space-y-2 text-xs leading-relaxed" style="color: var(--text-secondary);" id="analysisRecommendationsList"></ul>
                 </div>
@@ -769,11 +769,11 @@
                 <span class="w-2 h-2 rounded-full bg-teal-400"></span>
                 <span>Web Parsing & PDF Extraction Module</span>
               </div>
-              <h2 class="text-2xl font-bold">Data Parser</h2>
-              <p class="text-sm" style="color: var(--text-secondary);">Сбор проверенных нормативов РК, характеристик материалов, новостей архитектуры и извлечение данных из PDF с передачей в AI Assistant</p>
+              <h2 class="text-2xl font-bold" data-i18n="parser.title">Парсер данных</h2>
+              <p class="text-sm" style="color: var(--text-secondary);" data-i18n="parser.subtitle">Сбор проверенных нормативов РК, характеристик материалов, новостей архитектуры и извлечение данных из PDF с передачей в AI Assistant</p>
             </div>
             <div class="text-right shrink-0">
-              <div class="text-[11px]" style="color: var(--text-muted);">Последнее обновление</div>
+              <div class="text-[11px]" style="color: var(--text-muted);" data-i18n="parser.updated">Последнее обновление</div>
               <div id="parserLastUpdated" class="text-xs font-semibold" style="color: var(--teal);">20.12.2026</div>
             </div>
           </div>
@@ -782,25 +782,25 @@
           <div class="surface rounded-2xl p-5 space-y-4">
             <div class="grid md:grid-cols-12 gap-3 items-end">
               <div class="md:col-span-6">
-                <label class="block text-xs font-semibold mb-1.5">URL источника (для парсинга через FastAPI backend)</label>
+                <label class="block text-xs font-semibold mb-1.5" data-i18n="parser.urlLabel">URL источника (для парсинга через FastAPI backend)</label>
                 <div class="relative">
                   <i data-lucide="link" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2" style="color: var(--text-muted);"></i>
                   <input type="url" id="parserUrlInput" placeholder="https://prg.kz/document/?doc_id=35983047" class="input-field !pl-10" />
                 </div>
               </div>
               <div class="md:col-span-3">
-                <label class="block text-xs font-semibold mb-1.5">Категория парсинга</label>
+                <label class="block text-xs font-semibold mb-1.5" data-i18n="parser.catLabel">Категория парсинга</label>
                 <select id="parserCategorySelect" class="input-field" onchange="switchParserTab(this.value)">
-                  <option value="norms">Нормативы РК</option>
-                  <option value="materials">Строительные материалы</option>
-                  <option value="news">Новости архитектуры</option>
+                  <option value="norms" data-i18n="parser.catNorms">Нормативы РК</option>
+                  <option value="materials" data-i18n="parser.catMaterials">Строительные материалы</option>
+                  <option value="news" data-i18n="parser.catNews">Новости архитектуры</option>
                   <option value="pdf">PDF Parsing</option>
                 </select>
               </div>
               <div class="md:col-span-3 flex gap-2">
                 <button onclick="startParsing()" id="startParsingBtn" class="btn-primary flex-1">
                   <i data-lucide="play" class="w-4 h-4"></i>
-                  <span>Start Parsing</span>
+                  <span data-i18n="parser.btnStart">Запустить парсинг</span>
                 </button>
               </div>
             </div>
@@ -810,7 +810,7 @@
               <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
                 <span style="color: var(--text-muted);">Backend URL:</span>
                 <input type="text" id="parserBackendUrl" class="input-field !py-1 !px-2.5 !text-xs max-w-[260px]" placeholder="https://construct-ai-3uqr.onrender.com" onchange="saveParserBackendUrl(this.value)" />
-                <button type="button" onclick="checkBackendHealth(true)" class="btn-secondary !py-1 !px-2.5 !text-xs">Проверить Backend</button>
+                <button type="button" onclick="checkBackendHealth(true)" class="btn-secondary !py-1 !px-2.5 !text-xs" data-i18n="parser.btnCheck">Проверить Backend</button>
                 <span id="backendStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: rgba(148,163,184,0.16); color: var(--text-secondary);">● Не подключён</span>
               </div>
               <div class="flex gap-2 shrink-0">
@@ -843,9 +843,9 @@
 
           <!-- Sub-tabs -->
           <div class="flex flex-wrap gap-2" id="parserTabs">
-            <button onclick="switchParserTab('norms')" data-ptab="norms" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-blue-500 text-white">1. Нормативы РК</button>
-            <button onclick="switchParserTab('materials')" data-ptab="materials" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition surface-elevated">2. Стройматериалы</button>
-            <button onclick="switchParserTab('news')" data-ptab="news" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition surface-elevated">3. Новости архитектуры</button>
+            <button onclick="switchParserTab('norms')" data-ptab="norms" data-i18n="parser.tab1" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition bg-blue-500 text-white">1. Нормативы РК</button>
+            <button onclick="switchParserTab('materials')" data-ptab="materials" data-i18n="parser.tab2" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition surface-elevated">2. Стройматериалы</button>
+            <button onclick="switchParserTab('news')" data-ptab="news" data-i18n="parser.tab3" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition surface-elevated">3. Новости архитектуры</button>
             <button onclick="switchParserTab('pdf')" data-ptab="pdf" class="ptab-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition surface-elevated">4. PDF Parsing</button>
           </div>
 
@@ -1143,8 +1143,8 @@
         <!-- ==================== 10. SETTINGS & AUTH ==================== -->
         <section id="view-settings" class="view-section space-y-6">
           <div>
-            <h2 class="text-2xl font-bold">Настройки и профиль</h2>
-            <p class="text-sm" style="color: var(--text-secondary);">Авторизация, внешний вид, язык интерфейса и подключение Gemini API</p>
+            <h2 class="text-2xl font-bold" data-i18n="settings.title">Настройки и профиль</h2>
+            <p class="text-sm" style="color: var(--text-secondary);" data-i18n="settings.subtitle">Авторизация, внешний вид, язык интерфейса и подключение Gemini API</p>
           </div>
 
           <div class="grid lg:grid-cols-2 gap-6">
@@ -1152,7 +1152,7 @@
             <div class="surface rounded-2xl p-6 space-y-4">
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i data-lucide="user-circle" class="w-5 h-5" style="color: var(--accent);"></i>
-                <span>Профиль и авторизация</span>
+                <span data-i18n="settings.profile">Профиль и авторизация</span>
               </h3>
               <div id="authSection"></div>
             </div>
@@ -1161,30 +1161,30 @@
             <div class="surface rounded-2xl p-6 space-y-4">
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i data-lucide="shield-check" class="w-5 h-5" style="color: var(--teal);"></i>
-                <span>Gemini API (только на сервере)</span>
+                <span data-i18n="settings.gemini">Gemini API (только на сервере)</span>
               </h3>
               <p class="text-xs leading-relaxed" style="color: var(--text-secondary);">
                 В целях безопасности <code>GEMINI_API_KEY</code> хранится исключительно в файле <code>backend/.env</code>. Ключ не передаётся во frontend и не сохраняется в <code>localStorage</code>.
               </p>
               <div id="serverGeminiStatusBox" class="surface-elevated rounded-xl p-3.5 text-xs space-y-1">
-                <div class="font-semibold">Статус серверного Gemini API: <span id="serverGeminiStatusText" style="color: var(--teal);">Не проверено</span></div>
-                <div style="color: var(--text-secondary);">Укажите Backend URL в разделе <strong>Data Parser</strong> и нажмите «Проверить Backend».</div>
+                <div class="font-semibold"><span data-i18n="settings.geminiStatus">Статус серверного Gemini API:</span> <span id="serverGeminiStatusText" style="color: var(--teal);">Не проверено</span></div>
+                <div style="color: var(--text-secondary);" data-i18n="settings.geminiHint">Укажите Backend URL в разделе Парсер данных и нажмите «Проверить Backend».</div>
               </div>
-              <button onclick="checkBackendHealth(true)" class="btn-primary">Проверить подключение Gemini на сервере</button>
+              <button onclick="checkBackendHealth(true)" class="btn-primary" data-i18n="settings.btnCheckGemini">Проверить подключение Gemini на сервере</button>
             </div>
 
             <!-- Appearance & Language -->
             <div class="surface rounded-2xl p-6 space-y-4">
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i data-lucide="palette" class="w-5 h-5" style="color: var(--accent);"></i>
-                <span>Тема и язык интерфейса</span>
+                <span data-i18n="settings.themeLang">Тема и язык интерфейса</span>
               </h3>
               <div class="flex items-center justify-between py-2 border-b" style="border-color: var(--border-color);">
-                <span class="text-sm">Цветовая тема</span>
-                <button onclick="toggleTheme()" class="btn-secondary !py-1.5 !px-3">Тёмная / Светлая</button>
+                <span class="text-sm" data-i18n="settings.theme">Цветовая тема</span>
+                <button onclick="toggleTheme()" class="btn-secondary !py-1.5 !px-3" data-i18n="settings.themeBtn">Тёмная / Светлая</button>
               </div>
               <div class="flex items-center justify-between py-2">
-                <span class="text-sm">Язык интерфейса</span>
+                <span class="text-sm" data-i18n="settings.lang">Язык интерфейса</span>
                 <div class="flex gap-1.5">
                   <button onclick="setLanguage('ru')" class="btn-secondary !py-1.5 !px-3 !text-xs">Русский</button>
                   <button onclick="setLanguage('kz')" class="btn-secondary !py-1.5 !px-3 !text-xs">Қазақша</button>
@@ -1197,17 +1197,17 @@
             <div class="surface rounded-2xl p-6 space-y-4">
               <h3 class="font-bold text-base flex items-center gap-2">
                 <i data-lucide="database" class="w-5 h-5" style="color: var(--teal);"></i>
-                <span>Данные Workspace</span>
+                <span data-i18n="settings.data">Данные Workspace</span>
               </h3>
-              <p class="text-xs" style="color: var(--text-secondary);">Экспортируйте все проекты в JSON или сбросьте локальные данные к исходному состоянию.</p>
+              <p class="text-xs" style="color: var(--text-secondary);" data-i18n="settings.dataDesc">Экспортируйте все проекты в JSON или сбросьте локальные данные к исходному состоянию.</p>
               <div class="flex flex-wrap gap-2">
                 <button onclick="exportWorkspaceJson()" class="btn-secondary">
                   <i data-lucide="download" class="w-4 h-4"></i>
-                  <span>Экспорт JSON</span>
+                  <span data-i18n="settings.exportJson">Экспорт JSON</span>
                 </button>
                 <button onclick="resetDemoData()" class="btn-secondary text-red-400">
                   <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                  <span>Сбросить данные</span>
+                  <span data-i18n="settings.resetData">Сбросить данные</span>
                 </button>
               </div>
             </div>
@@ -1299,16 +1299,16 @@
     const I18N = {
       ru: {
         'nav.home': 'Главная',
-        'nav.dashboard': 'Dashboard',
-        'nav.assistant': 'AI Assistant',
-        'nav.analysis': 'Drawing Analysis',
-        'nav.norms': 'Construction Norms',
-        'nav.parser': 'Data Parser',
-        'nav.check': 'Project Check',
-        'nav.calculator': 'Engineering Calculator',
-        'nav.documents': 'Document Generator',
-        'nav.projects': 'My Projects',
-        'nav.settings': 'Settings',
+        'nav.dashboard': 'Панель управления',
+        'nav.assistant': 'AI-Ассистент',
+        'nav.analysis': 'Анализ чертежей',
+        'nav.norms': 'Нормативы РК',
+        'nav.parser': 'Парсер данных',
+        'nav.check': 'Проверка проекта',
+        'nav.calculator': 'Калькулятор',
+        'nav.documents': 'Документы',
+        'nav.projects': 'Мои проекты',
+        'nav.settings': 'Настройки',
         'cta.askAi': 'Спросить AI',
         'hero.badge': 'AI-платформа для архитектуры и строительства в РК',
         'hero.desc': 'Интеллектуальная платформа, объединяющая архитектуру, строительство и искусственный интеллект. Единое рабочее пространство для проектирования, нормативов Казахстана и инженерных расчётов.',
@@ -1318,7 +1318,59 @@
         'hero.stat2': 'Инженерных калькуляторов',
         'hero.stat3': 'Языка (RU / KZ / EN)',
         'caps.title': 'Единая экосистема проектирования',
-        'how.title': 'Как это работает'
+        'how.title': 'Как это работает',
+        'chat.new': 'Новый диалог',
+        'chat.history': 'История диалогов',
+        'chat.mode': 'Серверный RAG + Gemini (подключение к Backend)',
+        'chat.q1': 'Нормативы жилых домов в Алматы',
+        'chat.q2': 'Структура ПЗ (СН РК 1.02-03)',
+        'chat.q3': 'Требования МГН',
+        'chat.q4': 'Концепция фасада (Астана)',
+        'chat.placeholder': 'Задайте вопрос по архитектуре, нормативам РК или инженерным расчётам...',
+        'analysis.title': 'Анализ чертежей и PDF',
+        'analysis.subtitle': 'Загрузка чертежей (PDF, JPG, PNG) и предварительный разбор планировочных решений',
+        'analysis.badge': 'Пример планировки · загрузите чертёж для AI-анализа',
+        'analysis.dropTitle': 'Перетащите чертёж сюда или нажмите для выбора',
+        'analysis.dropSub': 'Поддерживаются форматы: PDF, JPG, PNG (до 20 МБ)',
+        'analysis.sampleFile': 'Пример планировки: Жилой дом (1:100, Level 01)',
+        'analysis.markers': 'Маркеры',
+        'analysis.btnAnalyze': 'Анализировать (Gemini)',
+        'analysis.btnSample': 'Пример',
+        'analysis.pdfHint': 'PDF-документ загружен и готов к отправке на Gemini Vision API. Нажмите «Анализировать (Gemini)».',
+        'analysis.loadingTitle': 'Выполняется предварительный разбор…',
+        'analysis.loadingSub': 'Определение осей, помещений и габаритов',
+        'analysis.roomsTitle': 'Распознанные помещения (пример)',
+        'analysis.zones': '6 зон',
+        'analysis.dimsTitle': 'Извлечённые габариты и оси (пример)',
+        'analysis.recsTitle': 'Замечания и рекомендации',
+        'parser.title': 'Парсер данных',
+        'parser.subtitle': 'Сбор проверенных нормативов РК, характеристик материалов, новостей архитектуры и извлечение данных из PDF с передачей в AI Assistant',
+        'parser.updated': 'Последнее обновление',
+        'parser.urlLabel': 'URL источника (для парсинга через FastAPI backend)',
+        'parser.catLabel': 'Категория парсинга',
+        'parser.catNorms': 'Нормативы РК',
+        'parser.catMaterials': 'Строительные материалы',
+        'parser.catNews': 'Новости архитектуры',
+        'parser.btnStart': 'Запустить парсинг',
+        'parser.btnCheck': 'Проверить Backend',
+        'parser.tab1': '1. Нормативы РК',
+        'parser.tab2': '2. Стройматериалы',
+        'parser.tab3': '3. Новости архитектуры',
+        'settings.title': 'Настройки и профиль',
+        'settings.subtitle': 'Авторизация, внешний вид, язык интерфейса и подключение Gemini API',
+        'settings.profile': 'Профиль и авторизация',
+        'settings.gemini': 'Gemini API (только на сервере)',
+        'settings.geminiStatus': 'Статус серверного Gemini API:',
+        'settings.geminiHint': 'Укажите Backend URL в разделе Парсер данных и нажмите «Проверить Backend».',
+        'settings.btnCheckGemini': 'Проверить подключение Gemini на сервере',
+        'settings.themeLang': 'Тема и язык интерфейса',
+        'settings.theme': 'Цветовая тема',
+        'settings.themeBtn': 'Тёмная / Светлая',
+        'settings.lang': 'Язык интерфейса',
+        'settings.data': 'Данные Workspace',
+        'settings.dataDesc': 'Экспортируйте все проекты в JSON или сбросьте локальные данные к исходному состоянию.',
+        'settings.exportJson': 'Экспорт JSON',
+        'settings.resetData': 'Сбросить данные'
       },
       kz: {
         'nav.home': 'Басты бет',
@@ -1326,7 +1378,7 @@
         'nav.assistant': 'AI Көмекші',
         'nav.analysis': 'Сызба талдауы',
         'nav.norms': 'Құрылыс нормалары',
-        'nav.parser': 'Data Parser (Парсер)',
+        'nav.parser': 'Деректер парсері',
         'nav.check': 'Жобаны тексеру',
         'nav.calculator': 'Инженерлік калькулятор',
         'nav.documents': 'Құжат генераторы',
@@ -1341,7 +1393,59 @@
         'hero.stat2': 'Инженерлік калькулятор',
         'hero.stat3': 'Тіл (RU / KZ / EN)',
         'caps.title': 'Бірыңғай жобалау экожүйесі',
-        'how.title': 'Қалай жұмыс істейді'
+        'how.title': 'Қалай жұмыс істейді',
+        'chat.new': 'Жаңа диалог',
+        'chat.history': 'Диалогтар тарихы',
+        'chat.mode': 'Серверлік RAG + Gemini (Backend-ке қосылу)',
+        'chat.q1': 'Алматыдағы тұрғын үй нормативтері',
+        'chat.q2': 'Түсіндірме жазба құрылымы (ҚР ҚН 1.02-03)',
+        'chat.q3': 'МГН талаптары',
+        'chat.q4': 'Қасбет тұжырымдамасы (Астана)',
+        'chat.placeholder': 'Сәулет, ҚР нормативтері немесе инженерлік есептеулер бойынша сұрақ қойыңыз...',
+        'analysis.title': 'Сызбалар мен PDF талдауы',
+        'analysis.subtitle': 'Сызбаларды жүктеу (PDF, JPG, PNG) және жоспарлау шешімдерін алдын ала талдау',
+        'analysis.badge': 'Жоспар мысалы · AI-талдау үшін сызба жүктеңіз',
+        'analysis.dropTitle': 'Сызбаны осында сүйреңіз немесе таңдау үшін басыңыз',
+        'analysis.dropSub': 'Қолдау көрсетілетін форматтар: PDF, JPG, PNG (20 МБ дейін)',
+        'analysis.sampleFile': 'Жоспар мысалы: Тұрғын үй (1:100, Level 01)',
+        'analysis.markers': 'Маркерлер',
+        'analysis.btnAnalyze': 'Талдау (Gemini)',
+        'analysis.btnSample': 'Мысал',
+        'analysis.pdfHint': 'PDF құжаты жүктелді және Gemini Vision API-ге жіберуге дайын. «Талдау (Gemini)» батырмасын басыңыз.',
+        'analysis.loadingTitle': 'Алдын ала талдау жүргізілуде…',
+        'analysis.loadingSub': 'Осьтерді, бөлмелерді және өлшемдерді анықтау',
+        'analysis.roomsTitle': 'Анықталған бөлмелер (мысал)',
+        'analysis.zones': '6 аймақ',
+        'analysis.dimsTitle': 'Шығарылған өлшемдер мен осьтер (мысал)',
+        'analysis.recsTitle': 'Ескертулер мен ұсыныстар',
+        'parser.title': 'Деректер парсері',
+        'parser.subtitle': 'ҚР тексерілген нормативтерін, материал сипаттамаларын, сәулет жаңалықтарын жинау және PDF-тен деректерді AI Assistant-қа беру',
+        'parser.updated': 'Соңғы жаңарту',
+        'parser.urlLabel': 'Дереккөз URL (FastAPI backend арқылы парсинг)',
+        'parser.catLabel': 'Парсинг санаты',
+        'parser.catNorms': 'ҚР нормативтері',
+        'parser.catMaterials': 'Құрылыс материалдары',
+        'parser.catNews': 'Сәулет жаңалықтары',
+        'parser.btnStart': 'Парсингті бастау',
+        'parser.btnCheck': 'Backend тексеру',
+        'parser.tab1': '1. ҚР нормативтері',
+        'parser.tab2': '2. Құрылыс материалдары',
+        'parser.tab3': '3. Сәулет жаңалықтары',
+        'settings.title': 'Баптаулар және профиль',
+        'settings.subtitle': 'Авторизация, сыртқы түрі, интерфейс тілі және Gemini API қосылымы',
+        'settings.profile': 'Профиль және авторизация',
+        'settings.gemini': 'Gemini API (тек серверде)',
+        'settings.geminiStatus': 'Серверлік Gemini API мәртебесі:',
+        'settings.geminiHint': 'Деректер парсері бөлімінде Backend URL көрсетіп, «Backend тексеру» батырмасын басыңыз.',
+        'settings.btnCheckGemini': 'Сервердегі Gemini қосылымын тексеру',
+        'settings.themeLang': 'Тақырып және интерфейс тілі',
+        'settings.theme': 'Түс тақырыбы',
+        'settings.themeBtn': 'Қараңғы / Жарық',
+        'settings.lang': 'Интерфейс тілі',
+        'settings.data': 'Workspace деректері',
+        'settings.dataDesc': 'Барлық жобаларды JSON форматында экспорттаңыз немесе жергілікті деректерді бастапқы күйіне қайтарыңыз.',
+        'settings.exportJson': 'JSON экспорты',
+        'settings.resetData': 'Деректерді қалпына келтіру'
       },
       en: {
         'nav.home': 'Home',
@@ -1364,7 +1468,59 @@
         'hero.stat2': 'Engineering Calculators',
         'hero.stat3': 'Languages (RU / KZ / EN)',
         'caps.title': 'Unified Design Ecosystem',
-        'how.title': 'How It Works'
+        'how.title': 'How It Works',
+        'chat.new': 'New Chat',
+        'chat.history': 'Chat History',
+        'chat.mode': 'Server RAG + Gemini (connected to Backend)',
+        'chat.q1': 'Residential norms in Almaty',
+        'chat.q2': 'Explanatory note structure (SN RK 1.02-03)',
+        'chat.q3': 'Accessibility requirements (MGN)',
+        'chat.q4': 'Facade concept (Astana)',
+        'chat.placeholder': 'Ask about architecture, Kazakhstan norms, or engineering calculations...',
+        'analysis.title': 'Drawing & PDF Analysis',
+        'analysis.subtitle': 'Upload drawings (PDF, JPG, PNG) for AI-powered floor plan analysis',
+        'analysis.badge': 'Sample plan · upload a drawing for AI analysis',
+        'analysis.dropTitle': 'Drag & drop a drawing here or click to browse',
+        'analysis.dropSub': 'Supported formats: PDF, JPG, PNG (up to 20 MB)',
+        'analysis.sampleFile': 'Sample floor plan: Residential house (1:100, Level 01)',
+        'analysis.markers': 'Markers',
+        'analysis.btnAnalyze': 'Analyze (Gemini)',
+        'analysis.btnSample': 'Sample',
+        'analysis.pdfHint': 'PDF document loaded and ready for Gemini Vision API. Click "Analyze (Gemini)".',
+        'analysis.loadingTitle': 'Running preliminary analysis…',
+        'analysis.loadingSub': 'Detecting grid axes, rooms, and dimensions',
+        'analysis.roomsTitle': 'Detected rooms (sample)',
+        'analysis.zones': '6 zones',
+        'analysis.dimsTitle': 'Extracted dimensions & axes (sample)',
+        'analysis.recsTitle': 'Notes & recommendations',
+        'parser.title': 'Data Parser',
+        'parser.subtitle': 'Collect verified Kazakhstan norms, material specs, architecture news, and PDF data for the AI Assistant',
+        'parser.updated': 'Last updated',
+        'parser.urlLabel': 'Source URL (parsed via FastAPI backend)',
+        'parser.catLabel': 'Parsing category',
+        'parser.catNorms': 'KZ Construction Norms',
+        'parser.catMaterials': 'Building Materials',
+        'parser.catNews': 'Architecture News',
+        'parser.btnStart': 'Start Parsing',
+        'parser.btnCheck': 'Check Backend',
+        'parser.tab1': '1. KZ Norms',
+        'parser.tab2': '2. Materials',
+        'parser.tab3': '3. Architecture News',
+        'settings.title': 'Settings & Profile',
+        'settings.subtitle': 'Account, appearance, interface language, and Gemini API connection',
+        'settings.profile': 'Profile & Authentication',
+        'settings.gemini': 'Gemini API (server-side only)',
+        'settings.geminiStatus': 'Server Gemini API status:',
+        'settings.geminiHint': 'Enter Backend URL in Data Parser and click "Check Backend".',
+        'settings.btnCheckGemini': 'Check Server Gemini Connection',
+        'settings.themeLang': 'Theme & Language',
+        'settings.theme': 'Color theme',
+        'settings.themeBtn': 'Dark / Light',
+        'settings.lang': 'Interface language',
+        'settings.data': 'Workspace Data',
+        'settings.dataDesc': 'Export all projects to JSON or reset local data to default.',
+        'settings.exportJson': 'Export JSON',
+        'settings.resetData': 'Reset Data'
       }
     };
 
@@ -1684,10 +1840,15 @@
     function setLanguage(lang) {
       state.lang = lang;
       storageSet('cai_lang', lang);
+      document.documentElement.lang = lang === 'kz' ? 'kk' : lang;
       const dict = I18N[lang] || I18N.ru;
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (dict[key]) el.textContent = dict[key];
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) el.placeholder = dict[key];
       });
       document.querySelectorAll('.lang-btn').forEach(btn => {
         const active = btn.dataset.lang === lang;
