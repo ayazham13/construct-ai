@@ -1,0 +1,11 @@
+{
+  "name": "construct-ai-frontend",
+  "private": true,
+  "version": "1.3.0",
+  "description": "CONSTRUCT AI standalone single-file HTML frontend (no React build step required)",
+  "scripts": {
+    "start": "python -m http.server 5173",
+    "start:unix": "python3 -m http.server 5173",
+    "dev": "python -m http.server 5173"
+  }
+}
