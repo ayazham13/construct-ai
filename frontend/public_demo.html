@@ -809,7 +809,7 @@
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t text-xs" style="border-color: var(--border-color);">
               <div class="flex flex-wrap items-center gap-2 flex-1 min-w-0">
                 <span style="color: var(--text-muted);">Backend URL:</span>
-                <input type="text" id="parserBackendUrl" class="input-field !py-1 !px-2.5 !text-xs max-w-[240px]" placeholder="http://127.0.0.1:8000" onchange="saveParserBackendUrl(this.value)" />
+                <input type="text" id="parserBackendUrl" class="input-field !py-1 !px-2.5 !text-xs max-w-[260px]" placeholder="https://construct-ai-3uqr.onrender.com" onchange="saveParserBackendUrl(this.value)" />
                 <button type="button" onclick="checkBackendHealth(true)" class="btn-secondary !py-1 !px-2.5 !text-xs">Проверить Backend</button>
                 <span id="backendStatusBadge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold" style="background: rgba(148,163,184,0.16); color: var(--text-secondary);">● Не подключён</span>
               </div>
@@ -2945,7 +2945,7 @@
 
     state.parserTab = 'norms';
     const isLocalHost = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-    state.parserBackendUrl = storageGet('cai_parser_backend', isLocalHost ? 'http://127.0.0.1:8000' : '');
+    state.parserBackendUrl = storageGet('cai_parser_backend', isLocalHost ? 'http://127.0.0.1:8000' : 'https://construct-ai-3uqr.onrender.com');
     if (Array.isArray(state.chats)) {
       let chatsPatched = false;
       state.chats.forEach(ch => {
