@@ -3177,6 +3177,11 @@
     }
 
     async function checkBackendHealth(showNotice = false) {
+      const inp = document.getElementById('parserBackendUrl');
+      if (inp && inp.value.trim()) {
+        state.parserBackendUrl = inp.value.trim();
+        storageSet('cai_parser_backend', state.parserBackendUrl);
+      }
       const base = (state.parserBackendUrl || '').replace(/\/$/, '');
       if (!base) {
         state.backendOnline = false;
