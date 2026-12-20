@@ -263,9 +263,9 @@
           <div id="sidebarAvatar" class="w-9 h-9 rounded-full flex items-center justify-center font-bold text-xs text-white shrink-0" style="background: linear-gradient(135deg, #3478f6, #14b8a6);">AR</div>
           <div class="min-w-0 flex-1">
             <div id="sidebarUserName" class="text-xs font-semibold truncate">Гость (Архитектор)</div>
-            <div id="apiStatusBadge" class="text-[11px] flex items-center gap-1 mt-0.5" style="color: var(--teal);">
-              <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
-              <span>Demo Mode</span>
+            <div id="apiStatusBadge" class="text-[11px] flex items-center gap-1 mt-0.5" style="color: var(--text-secondary);">
+              <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+              <span>Проверка сервера…</span>
             </div>
           </div>
           <button onclick="navigate('settings')" title="Настройки" class="p-1 rounded-lg hover:bg-white/10" style="color: var(--text-secondary);">
@@ -641,9 +641,9 @@
               <h2 class="text-2xl font-bold">Drawing & PDF Analysis</h2>
               <p class="text-sm" style="color: var(--text-secondary);">Загрузка чертежей (PDF, JPG, PNG) и предварительный разбор планировочных решений</p>
             </div>
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold" style="background: rgba(245,158,11,0.14); color: #f59e0b; border: 1px solid rgba(245,158,11,0.3);">
-              <i data-lucide="alert-triangle" class="w-4 h-4"></i>
-              <span>Демонстрационный режим — не настоящий AI-анализ</span>
+            <div id="analysisModeBadge" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold" style="background: rgba(52,120,246,0.12); color: #60a5fa; border: 1px solid rgba(52,120,246,0.3);">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+              <span>Пример планировки · загрузите чертёж для AI-анализа</span>
             </div>
           </div>
 
@@ -663,7 +663,7 @@
                 <div class="px-4 py-3 border-b flex items-center justify-between gap-2" style="border-color: var(--border-color);">
                   <div class="text-xs font-semibold flex items-center gap-2 min-w-0">
                     <i data-lucide="file-image" class="w-4 h-4 shrink-0" style="color: var(--teal);"></i>
-                    <span id="analysisFileName" class="truncate">Демо-планировка: Жилой дом (1:100, Level 01)</span>
+                    <span id="analysisFileName" class="truncate">Пример планировки: Жилой дом (1:100, Level 01)</span>
                   </div>
                   <div class="flex items-center gap-2 shrink-0">
                     <label class="flex items-center gap-1.5 text-xs cursor-pointer">
@@ -672,10 +672,10 @@
                     </label>
                     <button onclick="runRealDrawingAnalysis()" class="btn-primary !py-1.5 !px-3 !text-xs">
                       <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
-                      <span>Анализировать (Backend)</span>
+                      <span>Анализировать (Gemini)</span>
                     </button>
                     <button onclick="runDemoDrawingAnalysis()" class="btn-secondary !py-1.5 !px-2.5 !text-xs">
-                      <span>Демо</span>
+                      <span>Пример</span>
                     </button>
                   </div>
                 </div>
@@ -684,7 +684,7 @@
                   <div id="analysisPdfPlaceholder" class="hidden py-20 text-center px-6">
                     <i data-lucide="file-text" class="w-12 h-12 mx-auto mb-3" style="color: var(--accent);"></i>
                     <div id="analysisPdfName" class="font-semibold text-sm"></div>
-                    <p class="text-xs mt-1" style="color: var(--text-secondary);">PDF-документ загружен и готов к отправке на Gemini Vision API (в демо-режиме отображаются примерные карточки ниже).</p>
+                    <p class="text-xs mt-1" style="color: var(--text-secondary);">PDF-документ загружен и готов к отправке на Gemini Vision API. Нажмите «Анализировать (Gemini)».</p>
                   </div>
                   <div id="analysisOverlay" class="absolute inset-0 pointer-events-none"></div>
                 </div>
@@ -695,7 +695,7 @@
             <div class="lg:col-span-5 space-y-4">
               <div id="analysisLoading" class="hidden surface rounded-2xl p-8 text-center">
                 <i data-lucide="loader-2" class="w-8 h-8 animate-spin mx-auto mb-3" style="color: var(--accent);"></i>
-                <div class="font-semibold text-sm">Выполняется демонстрационный разбор…</div>
+                <div class="font-semibold text-sm">Выполняется предварительный разбор…</div>
                 <div class="text-xs mt-1" style="color: var(--text-secondary);">Определение осей, помещений и габаритов</div>
               </div>
 
@@ -704,7 +704,7 @@
                   <div class="flex items-center justify-between mb-3">
                     <h3 class="font-bold text-sm flex items-center gap-2">
                       <i data-lucide="layout-grid" class="w-4 h-4" style="color: var(--accent);"></i>
-                      <span>Распознанные помещения (Demo)</span>
+                      <span>Распознанные помещения (пример)</span>
                     </h3>
                     <span class="text-[11px] px-2 py-0.5 rounded-full" style="background: var(--accent-soft); color: var(--accent);">6 зон</span>
                   </div>
@@ -714,7 +714,7 @@
                 <div class="surface rounded-2xl p-5">
                   <h3 class="font-bold text-sm flex items-center gap-2 mb-3">
                     <i data-lucide="ruler" class="w-4 h-4" style="color: var(--teal);"></i>
-                    <span>Извлечённые габариты и оси (Demo)</span>
+                    <span>Извлечённые габариты и оси (пример)</span>
                   </h3>
                   <div class="space-y-2 text-xs" id="extractedDimsList"></div>
                 </div>
@@ -1199,7 +1199,7 @@
                 <i data-lucide="database" class="w-5 h-5" style="color: var(--teal);"></i>
                 <span>Данные Workspace</span>
               </h3>
-              <p class="text-xs" style="color: var(--text-secondary);">Экспортируйте все проекты в JSON или сбросьте демо-данные к исходному состоянию.</p>
+              <p class="text-xs" style="color: var(--text-secondary);">Экспортируйте все проекты в JSON или сбросьте локальные данные к исходному состоянию.</p>
               <div class="flex flex-wrap gap-2">
                 <button onclick="exportWorkspaceJson()" class="btn-secondary">
                   <i data-lucide="download" class="w-4 h-4"></i>
@@ -1207,7 +1207,7 @@
                 </button>
                 <button onclick="resetDemoData()" class="btn-secondary text-red-400">
                   <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
-                  <span>Сбросить демо-данные</span>
+                  <span>Сбросить данные</span>
                 </button>
               </div>
             </div>
@@ -1931,16 +1931,16 @@
     function generateDemoAiReply(prompt) {
       const p = prompt.toLowerCase();
       if (p.includes('алматы') || p.includes('жилы') || p.includes('норм')) {
-        return '**[Демо-ответ]** Для проектирования многоквартирных жилых зданий в г. Алматы в первую очередь применяются:\n\n1. **СН РК 3.02-01-2023** — «Здания жилые многоквартирные».\n2. **СП РК 2.03-30-2017** — «Строительство в сейсмических зонах» (ключевой документ для сейсмоопасного Алматинского региона).\n3. **СН РК 2.02-01-2023** и **СП РК 2.02-101-2022** — требования пожарной безопасности.\n4. **СН РК 3.06-01-2011** — доступность для маломобильных групп населения.\n\nПолные карточки со ссылками на источники доступны в разделе **Construction Norms**.';
+        return '**[Резервный ответ (офлайн)]** Для проектирования многоквартирных жилых зданий в г. Алматы в первую очередь применяются:\n\n1. **СН РК 3.02-01-2023** — «Здания жилые многоквартирные».\n2. **СП РК 2.03-30-2017** — «Строительство в сейсмических зонах» (ключевой документ для сейсмоопасного Алматинского региона).\n3. **СН РК 2.02-01-2023** и **СП РК 2.02-101-2022** — требования пожарной безопасности.\n4. **СН РК 3.06-01-2011** — доступность для маломобильных групп населения.\n\nПолные карточки со ссылками на источники доступны в разделе **Construction Norms**.';
       }
       if (p.includes('пояснительн') || p.includes('1.02-03') || p.includes('пз')) {
-        return '**[Демо-ответ]** По **СН РК 1.02-03-2022** в общую пояснительную записку включают:\n• Основание для проектирования и исходные данные площадки.\n• Краткую характеристику объекта и проектную мощность.\n• Технико-экономические показатели (ТЭП).\n• Архитектурно-планировочные и конструктивные решения.\n• Инженерное обеспечение и энергоэффективность.\n• Мероприятия по пожарной безопасности и доступности МГН.\n\nВы можете автоматически сформировать черновик и экспортировать его в PDF в разделе **Document Generator**.';
+        return '**[Резервный ответ (офлайн)]** По **СН РК 1.02-03-2022** в общую пояснительную записку включают:\n• Основание для проектирования и исходные данные площадки.\n• Краткую характеристику объекта и проектную мощность.\n• Технико-экономические показатели (ТЭП).\n• Архитектурно-планировочные и конструктивные решения.\n• Инженерное обеспечение и энергоэффективность.\n• Мероприятия по пожарной безопасности и доступности МГН.\n\nВы можете автоматически сформировать черновик и экспортировать его в PDF в разделе **Document Generator**.';
       }
       if (p.includes('мгн') || p.includes('3.06-01') || p.includes('пандус')) {
-        return '**[Демо-ответ]** Основные ориентиры по доступности МГН (**СН РК 3.06-01-2011**):\n• Устройство пандусов с поручнями для дублирования лестниц.\n• Минимальные перепады порогов и удобная ширина дверных проёмов.\n• Оборудование зданий лифтами для доступа между этажами при новом строительстве.\n• Доступные санитарные узлы на этажах общественных зданий.\n\nДля проектного решения обязательно сверьтесь с актуальной редакцией документа в разделе **Construction Norms**.';
+        return '**[Резервный ответ (офлайн)]** Основные ориентиры по доступности МГН (**СН РК 3.06-01-2011**):\n• Устройство пандусов с поручнями для дублирования лестниц.\n• Минимальные перепады порогов и удобная ширина дверных проёмов.\n• Оборудование зданий лифтами для доступа между этажами при новом строительстве.\n• Доступные санитарные узлы на этажах общественных зданий.\n\nДля проектного решения обязательно сверьтесь с актуальной редакцией документа в разделе **Construction Norms**.';
       }
       if (p.includes('астана') || p.includes('фасад') || p.includes('климат')) {
-        return '**[Демо-ответ]** Для резко континентального климата Астаны при проектировании ограждающих конструкций учитывайте расчётные параметры **СП РК 2.04-01-2017 («Строительная климатология»)**:\n• Вентилируемые фасады с негорючим утеплителем высокой плотности.\n• Энергосберегающие двухкамерные стеклопакеты с низкоэмиссионным покрытием.\n• Защита от ветровых нагрузок и мостиков холода на стыках перекрытий.\n• Снижение удельных теплопотерь за счёт компактной формы здания (проверьте коэффициент компактности в **Engineering Calculator → ТЭП**).';
+        return '**[Резервный ответ (офлайн)]** Для резко континентального климата Астаны при проектировании ограждающих конструкций учитывайте расчётные параметры **СП РК 2.04-01-2017 («Строительная климатология»)**:\n• Вентилируемые фасады с негорючим утеплителем высокой плотности.\n• Энергосберегающие двухкамерные стеклопакеты с низкоэмиссионным покрытием.\n• Защита от ветровых нагрузок и мостиков холода на стыках перекрытий.\n• Снижение удельных теплопотерь за счёт компактной формы здания (проверьте коэффициент компактности в **Engineering Calculator → ТЭП**).';
       }
       if (p.includes('материал') || p.includes('газобетон') || p.includes('ecoton') || p.includes('арматур')) {
         return '**[Данные Data Parser]** Проверенные материалы Казахстана:\n\n' +
@@ -2073,8 +2073,8 @@
       ].map(([n, a]) => `<div class="surface-elevated rounded-lg px-3 py-2 flex justify-between"><span>${n}</span><strong style="color: var(--teal);">${a}</strong></div>`).join('');
 
       document.getElementById('extractedDimsList').innerHTML = [
-        ['Общий габарит (оси 1–6)', '15.60 м (демо)'],
-        ['Глубина здания (оси A–C)', '12.40 м (демо)'],
+        ['Общий габарит (оси 1–6)', '15.60 м (пример)'],
+        ['Глубина здания (оси A–C)', '12.40 м (пример)'],
         ['Масштаб чертежа', '1:100 (указано в штампе)']
       ].map(([k, v]) => `<div class="flex justify-between py-1.5 border-b" style="border-color: var(--border-color);"><span style="color: var(--text-secondary);">${k}</span><strong>${v}</strong></div>`).join('');
 
@@ -2139,7 +2139,15 @@
         } else {
           document.getElementById('analysisRecommendationsList').innerHTML =
             `<li class="whitespace-pre-wrap">${escapeHtml(data.analysis_text || '')}</li>`;
-          showToast('Реальный анализ чертежа получен от Gemini Vision', 'success');
+          const badge = document.getElementById('analysisModeBadge');
+          if (badge) {
+            badge.style.background = 'rgba(16,185,129,0.14)';
+            badge.style.color = '#34d399';
+            badge.style.borderColor = 'rgba(16,185,129,0.35)';
+            badge.innerHTML = '<i data-lucide="check-circle-2" class="w-4 h-4"></i><span>Gemini Vision (Live)</span>';
+            if (window.lucide) lucide.createIcons();
+          }
+          showToast('Анализ чертежа получен от Gemini Vision', 'success');
         }
       } catch (err) {
         showToast('Ошибка анализа чертежа: ' + (err.message || err), 'error');
@@ -2159,7 +2167,7 @@
         load.classList.add('hidden');
         res.classList.remove('hidden');
         renderDemoAnalysisCards();
-        showToast('Демо-разбор чертежа обновлён', 'success');
+        showToast('Пример разбора планировки обновлён', 'success');
       }, 650);
     }
 
@@ -2795,7 +2803,7 @@
               <option value="Проектировщик">Проектировщик</option>
               <option value="Студент">Студент</option>
             </select>
-            <button type="submit" class="btn-primary w-full">Войти / Зарегистрироваться (Demo Auth)</button>
+            <button type="submit" class="btn-primary w-full">Войти / Сохранить профиль</button>
           </form>
         `;
       }
@@ -2832,7 +2840,9 @@
       }
       badge.innerHTML = state.backendOnline && state.geminiServerStatus === 'configured_unverified'
         ? '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span>Backend · Gemini Key</span>'
-        : '<span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span><span>Demo Mode</span>';
+        : state.backendOnline
+          ? '<span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span><span>SQLite · RAG</span>'
+          : '<span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span><span>Офлайн</span>';
     }
     // Legacy client-side Gemini key storage removed for security; configure GEMINI_API_KEY in backend/.env
     function exportWorkspaceJson() {
@@ -2847,7 +2857,7 @@
       state.projects = [...DEFAULT_PROJECTS];
       storageSet('cai_projects', state.projects);
       renderProjects();
-      showToast('Демо-данные восстановлены', 'success');
+      showToast('Локальные данные восстановлены', 'success');
     }
 
 
@@ -3196,7 +3206,7 @@
         state.backendOnline = true;
         state.geminiServerStatus = data.gemini_status || 'unconfigured';
         const stEl = document.getElementById('serverGeminiStatusText');
-        if (stEl) stEl.textContent = state.geminiServerStatus === 'configured_unverified' ? 'Ключ задан в backend/.env' : 'Не задан (Demo fallback)';
+        if (stEl) stEl.textContent = state.geminiServerStatus === 'configured_unverified' ? 'Ключ задан в backend/.env' : 'Не задан на сервере';
         updateUserBadge();
         setBackendBadge('online', `Online · SQLite (${data.records_count ?? 0}) · AI: ${state.geminiServerStatus === 'configured_unverified' ? 'ключ задан' : 'не настроен'}`);
         if (showNotice) showToast('Backend доступен, синхронизирую данные из SQLite…', 'success');
